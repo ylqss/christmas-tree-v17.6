@@ -244,7 +244,12 @@ const DB_NAME = "GrandTreeDB_v17_Clean";
                 if(ps?.length>0){ photoMeshGroup.clear(); particleSystem=particleSystem.filter(p=>p.type!=='PHOTO'); ps.forEach(i=>createPhotoTexture(i.data, i.id)); } 
                 
                 const ms=await loadMusicFromDB(); 
-                if(ms){ bgmAudio.src=URL.createObjectURL(ms); if(EXPORTED_DATA) { document.body.addEventListener('click', () => { if(!isMusicPlaying) toggleMusicPlay(); }, { once: true }); } updatePlayBtnUI(false); } 
+                if(ms){ bgmAudio.src=URL.createObjectURL(ms); if(EXPORTED_DATA) { document.body.addEventListener('click', () => { if(!isMusicPlaying) toggleMusicPlay(); }, { once: true }); } updatePlayBtnUI(false); }
+                else { bgmAudio.src='bgm.mp3'; bgmAudio.loop=true; bgmAudio.volume=0.5; bgmAudio.preload='auto'; updatePlayBtnUI(false); }
+                const __startBGM=()=>{ if(!isMusicPlaying && bgmAudio.src){ bgmAudio.play().then(()=>{isMusicPlaying=true;updatePlayBtnUI(true);}).catch(()=>{}); } };
+                document.addEventListener('pointerdown',__startBGM,{once:true});
+                document.addEventListener('touchstart',__startBGM,{once:true,passive:true});
+                document.addEventListener('keydown',__startBGM,{once:true}); 
             } catch(e){console.warn(e);}
             
             initMediaPipe(); 
@@ -695,4 +700,6 @@ if(manualRotateState.x!==0||manualRotateState.y!==0){const s=CONFIG.interaction.
         })();
 
         init();
-    </script></body></html>
+    </script><style>#bgm-credit{position:fixed;right:8px;bottom:2px;font-size:9px;line-height:1.2;color:rgba(255,255,255,0.3);font-family:sans-serif;z-index:25;pointer-events:none;text-shadow:0 0 4px #000;max-width:46vw;text-align:right}@media screen and (max-width:768px){#bgm-credit{display:none}}</style>
+<div id="bgm-credit">BGM: "Jingle Bells 3" — Kevin MacLeod (incompetech.com), CC BY 3.0</div>
+</body></html>
